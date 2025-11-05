@@ -10,6 +10,14 @@ function mostraMensagem() {
     mensagem.textContent =
       "Que bom que você está feliz! Continue espalhando alegria! ";
     document.body.style.backgroundColor = "green";
+  } else if (valor === "neutro"){
+    mensagem.textContent =
+    "Nem feliz, nem triste?";
+    document.body.style.backgroundColor = "gray";
+  }else{
+    mensagem.textContent =
+    "Está passando por um momento dificil? Procure ajude!";
+    document.body.style.backgroundColor = "blue";
   }
 }
 
