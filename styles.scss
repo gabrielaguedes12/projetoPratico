@@ -1,22 +1,26 @@
+//importar a fonte
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap");
 
-
+//padrao-variaveis globais
 $font: "Poppins", sans-serif;
 $radius: 20px;
 $white: #fff;
 $shadow: rgba(0, 0, 0, 0.2);
+//define gradientes
 $gradient-default: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb);
 $gradient-happy: linear-gradient(-45deg, #a8edea, #fed6e3, #a1c4fd, #c2e9fb);
 $gradient-neutral: linear-gradient(-45deg, #d3cce3, #e9e4f0, #bdc3c7, #2c3e50);
 $gradient-sad: linear-gradient(-45deg, #89f7fe, #66a6ff, #8ec5fc, #e0c3fc);
 
-
+ //mixin é otimo para usar um mesmo recurso em diversos lugares
+ //centralizar
 @mixin flex-center {
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
+//fundo translucido
 @mixin glass {
   background: rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(15px);
@@ -24,18 +28,20 @@ $gradient-sad: linear-gradient(-45deg, #89f7fe, #66a6ff, #8ec5fc, #e0c3fc);
   box-shadow: 0 8px 40px $shadow;
 }
 
+//cria as "ondas" de cor
 @keyframes gradientMove {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
 }
 
+//para entrada suave
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(15px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-
+//reset global
 * {
   margin: 0;
   padding: 0;
@@ -43,6 +49,7 @@ $gradient-sad: linear-gradient(-45deg, #89f7fe, #66a6ff, #8ec5fc, #e0c3fc);
   font-family: $font;
 }
 
+//fundo animado com gradiente
 body {
   height: 100vh;
   background: $gradient-default;
@@ -53,11 +60,12 @@ body {
   color: $white;
 }
 
-
+//centralizado
 .container {
   width: 100%;
   @include flex-center;
 }
+
 
 .card {
   @include glass;
@@ -68,6 +76,7 @@ body {
   transition: transform 0.3s ease;
   animation: fadeIn 1.2s ease both;
 
+  //sobre lentamente
   &:hover {
     transform: translateY(-5px);
   }
@@ -78,6 +87,7 @@ body {
     font-size: 1.6rem;
   }
 
+  //mudar conforme muda a condição
   .emoji {
     font-size: 4rem;
     margin: 10px 0 20px;
